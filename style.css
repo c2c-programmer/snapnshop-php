@@ -1,0 +1,635 @@
+
+/* ==================================================
+   SNAPNSHOP — PREMIUM E-COMMERCE DESIGN
+   Theme: Black | White | Warm Gold
+================================================== */
+
+/* 1. DESIGN SYSTEM */
+
+:root {
+    --black: #171717;
+    --black-soft: #222222;
+    --gold: #d4a95b;
+    --gold-light: #e8c783;
+    --white: #ffffff;
+    --background: #f7f7f5;
+    --surface: #ffffff;
+    --text: #222222;
+    --muted: #777777;
+    --border: #e9e7e1;
+    --success: #52734d;
+    --danger: #b23b3b;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+    --radius: 12px;
+}
+
+/* 2. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* 3. HEADER */
+
+.header {
+    width: 100%;
+    min-height: 82px;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: var(--black);
+    color: var(--white);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.navigation a {
+    color: #eeeeee;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.navigation a:hover {
+    color: var(--gold);
+}
+
+/* 4. HERO SECTION */
+
+.hero {
+    min-height: 490px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background:
+        radial-gradient(
+            circle at 85% 35%,
+            rgba(212, 169, 91, 0.16),
+            transparent 32%
+        ),
+        linear-gradient(115deg, #141414, #292929 70%, #35312a);
+    color: var(--white);
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.hero h1 {
+    max-width: 680px;
+    font-size: clamp(40px, 5.5vw, 66px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+    font-weight: 800;
+}
+
+.hero p {
+    max-width: 550px;
+    color: #d2d2d2;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.hero button {
+    background: var(--gold);
+    color: var(--black);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    padding: 15px 34px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.hero button:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+/* 5. GENERAL BUTTONS */
+
+button {
+    border: none;
+    background: var(--gold);
+    color: var(--black);
+    padding: 12px 23px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background: #999999;
+    color: var(--white);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 6. PRODUCT SECTION */
+
+.products {
+    width: 100%;
+    max-width: 1600px;
+    padding: 75px 7%;
+    margin: 0 auto;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    color: var(--black);
+    font-size: clamp(27px, 3vw, 35px);
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* 7. SEARCH AND FILTERS */
+
+.shop-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.shop-controls input,
+.shop-controls select {
+    min-height: 48px;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.shop-controls input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.shop-controls select {
+    min-width: 175px;
+    cursor: pointer;
+}
+
+.shop-controls input:focus,
+.shop-controls select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 169, 91, 0.15);
+}
+
+/* 8. PRODUCT GRID */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* 9. PRODUCT CARDS */
+
+.product-card {
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.product-card img {
+    display: block;
+    width: 100%;
+    height: 225px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #f8f8f6;
+}
+
+.product-category {
+    display: inline-block;
+    color: #a47a32;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.product-card h3 {
+    color: var(--black);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+
+.product-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.product-card .price,
+.product-card .product-price {
+    color: var(--black);
+    font-size: 22px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.product-card .stock {
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.product-card button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+    background: var(--gold);
+    color: var(--black);
+    border-radius: 6px;
+}
+
+.product-card button:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+/* 10. SHOPPING CART */
+
+#cart {
+    max-width: 1600px;
+    background: #eeeee9;
+    border-radius: 14px;
+    margin-bottom: 65px;
+}
+
+#cart h2 {
+    margin-bottom: 12px;
+}
+
+#cart h3 {
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+#cartItems {
+    width: 100%;
+}
+
+.cart-item {
+    padding: 20px;
+    margin: 14px 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.cart-item h3,
+.cart-item h4 {
+    color: var(--black);
+    margin-bottom: 8px;
+}
+
+.cart-item p {
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.cart-item button {
+    padding: 8px 13px;
+    margin: 5px;
+}
+
+.cart-item-details h4 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+/* 11. CART QUANTITY CONTROLS */
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.quantity-controls button {
+    padding: 7px 13px;
+    margin: 0;
+}
+
+.quantity-controls span {
+    min-width: 22px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.cart-item-details > button {
+    background: var(--danger);
+    color: var(--white);
+    padding: 8px 13px;
+    margin-top: 8px;
+}
+
+.cart-item-details > button:hover {
+    background: #922e2e;
+}
+
+/* 12. CART SUMMARY */
+
+.cart-summary {
+    margin-top: 25px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.cart-summary h3 {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.cart-summary h2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--black);
+    font-size: 23px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.cart-summary button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 20px;
+    background: var(--black);
+    color: var(--white);
+}
+
+.cart-summary button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* 13. EMPTY STATES */
+
+#productGrid > p,
+#cartItems > p {
+    grid-column: 1 / -1;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* 14. FOOTER */
+
+.footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 45px 7%;
+    text-align: center;
+}
+
+.footer-content h3 {
+    color: var(--gold);
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.footer-content p {
+    color: #cccccc;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 15. TABLET RESPONSIVENESS */
+
+@media (max-width: 1100px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .products {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+/* 16. SMALL TABLETS */
+
+@media (max-width: 800px) {
+    .header {
+        padding: 18px 5%;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .hero {
+        min-height: 390px;
+        padding: 65px 6%;
+    }
+
+    .products {
+        padding: 50px 5%;
+    }
+}
+
+/* 17. MOBILE RESPONSIVENESS */
+
+@media (max-width: 550px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .navigation {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 17px;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 340px;
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .products {
+        padding: 40px 4%;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .shop-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .shop-controls input,
+    .shop-controls select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        padding: 11px;
+    }
+
+    .product-card img {
+        height: 145px;
+    }
+
+    .product-card h3 {
+        font-size: 14px;
+    }
+
+    .product-card p {
+        font-size: 12px;
+    }
+
+    .product-card .price,
+    .product-card .product-price {
+        font-size: 19px;
+    }
+
+    .product-card button {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+
+    .cart-summary {
+        padding: 16px;
+    }
+}
+
+/* 18. VERY SMALL PHONES */
+
+@media (max-width: 350px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
